@@ -1,14 +1,29 @@
 /**
- * PROJECT WIRING: which layout and page component render each route of src/routes.ts.
- *
- * STARTER: points to the neutral test interface in src/examples. When the real design starts,
- * build the project's own layout and pages (e.g. src/layout, src/pages, src/components), map
- * them here, and delete src/examples.
+ * PROJECT WIRING: layout, 404 page and route id → page component (src/routes.ts).
  */
 import type { ComponentType } from 'react'
-import { ExampleLayout, ExampleNotFound, examplePages } from '../examples/pages'
+import { Layout as SiteLayout } from '../layout/Layout'
+import { CompanyPage } from '../pages/Company'
+import { ContactPage } from '../pages/Contact'
+import { FleetPage } from '../pages/Fleet'
+import { HomePage } from '../pages/Home'
+import { NotFound } from '../pages/NotFound'
+import { PrivacyPage } from '../pages/Privacy'
+import { AsphaltPage, EarthworksPage, GravelPage, WinterPage } from '../pages/ServiceDetail'
+import { ServicesPage } from '../pages/Services'
 
-export const Layout: ComponentType = ExampleLayout
-export const NotFoundPage: ComponentType = ExampleNotFound
-/** Route id → page component (every page route needs one). */
-export const pages: Record<string, ComponentType> = examplePages
+export const Layout: ComponentType = SiteLayout
+export const NotFoundPage: ComponentType = NotFound
+
+export const pages: Record<string, ComponentType> = {
+  home: HomePage,
+  services: ServicesPage,
+  'service-asfaltti': AsphaltPage,
+  'service-murske': GravelPage,
+  'service-maanrakennus': EarthworksPage,
+  'service-talvi': WinterPage,
+  fleet: FleetPage,
+  company: CompanyPage,
+  contact: ContactPage,
+  privacy: PrivacyPage,
+}

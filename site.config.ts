@@ -114,31 +114,33 @@ export const site = {
   locales: ['fi'],
   deployment: {
     repository: 'manijahti-demo',
-    githubOwner: '',
+    githubOwner: 'samijturunen01',
     productionUrl: '',
   },
+  // Verified: PRH/YTJ (business ID, founded 14.4.2004, address), Google Business Profile (address,
+  // phone), the company's website and Facebook profile (phone, e-mail). docs/CONTENT_SOURCES.md.
   business: {
-    legalName: '',
-    businessId: '',
-    phone: '',
-    email: '',
-    address: { street: '', postalCode: '', city: '', country: 'FI' },
-    areaServed: [],
-    sameAs: [],
-    schemaType: 'LocalBusiness',
+    legalName: 'Manijahti Oy',
+    businessId: '1892792-0',
+    phone: '0500 182 281',
+    email: 'tahvanainen@manijahti.fi',
+    address: { street: 'Koposenniemenkuja 2', postalCode: '82220', city: 'Niittylahti', country: 'FI' },
+    areaServed: ['Joensuu', 'Pohjois-Karjala', 'Suomi'],
+    sameAs: ['https://www.facebook.com/manijahti.oy'],
+    schemaType: 'HomeAndConstructionBusiness',
   },
   seo: {
     titleTemplate: '%s | Manijahti Oy',
-    ogImage: '',
-    ogImageAlt: '',
+    ogImage: 'brand/og.jpg',
+    ogImageAlt: 'Manijahti Oy – kultainen logo mustalla pohjalla',
   },
   forms: {
     captchaAction: 'contact',
   },
   privacy: {
-    updated: '2026-12-03',
+    updated: '2026-12-08',
     retention: {},
-    embeds: [],
+    embeds: ['google-maps'],
   },
   integrations: {
     analytics: { selected: false, provider: 'ga4' },
@@ -146,6 +148,6 @@ export const site = {
     payments: { selected: false, provider: '' },
   },
   performance: {
-    preloadFonts: [],
+    preloadFonts: ['jost-latin-wght-normal', 'archivo-latin-wght-normal'],
   },
 } satisfies SiteConfig as SiteConfig

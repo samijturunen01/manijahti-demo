@@ -1,1 +1,278 @@
-{}
+{
+  "scania-r730-ovi-auki": {
+    "width": 1536,
+    "height": 2048,
+    "widths": [
+      360,
+      540,
+      760,
+      1080,
+      1536
+    ],
+    "fallback": 1080
+  },
+  "scania-lavetti-uusi-asfaltti": {
+    "width": 1536,
+    "height": 2048,
+    "widths": [
+      360,
+      540,
+      760,
+      1080,
+      1536
+    ],
+    "fallback": 1080
+  },
+  "kaivinkone-volvo-ew160d": {
+    "width": 1536,
+    "height": 2048,
+    "widths": [
+      360,
+      540,
+      760,
+      1080,
+      1536
+    ],
+    "fallback": 1080
+  },
+  "nosturi-mastonpystytys": {
+    "width": 1374,
+    "height": 2048,
+    "widths": [
+      360,
+      540,
+      760,
+      1080,
+      1374
+    ],
+    "fallback": 1080
+  },
+  "scania-r730-kesa": {
+    "width": 1536,
+    "height": 2048,
+    "widths": [
+      360,
+      540,
+      760,
+      1080,
+      1536
+    ],
+    "fallback": 1080
+  },
+  "scania-yhdistelma-talvi": {
+    "width": 2048,
+    "height": 1152,
+    "widths": [
+      640,
+      960,
+      1400,
+      2048
+    ],
+    "fallback": 960
+  },
+  "turvekuormaus-aamu": {
+    "width": 2048,
+    "height": 1536,
+    "widths": [
+      640,
+      960,
+      1400,
+      2048
+    ],
+    "fallback": 960
+  },
+  "nosturiauto-asfalttiasema": {
+    "width": 1080,
+    "height": 1705,
+    "widths": [
+      360,
+      540,
+      760,
+      1080
+    ],
+    "fallback": 1080
+  },
+  "nosturiauto-asfalttiasema-2": {
+    "width": 960,
+    "height": 720,
+    "widths": [
+      480,
+      720,
+      960
+    ],
+    "fallback": 960
+  },
+  "lavetti-soramonttu": {
+    "width": 1536,
+    "height": 2048,
+    "widths": [
+      360,
+      540,
+      760,
+      1080,
+      1536
+    ],
+    "fallback": 1080
+  },
+  "murskaus-yolla": {
+    "width": 1536,
+    "height": 2048,
+    "widths": [
+      360,
+      540,
+      760,
+      1080,
+      1536
+    ],
+    "fallback": 1080
+  },
+  "murskaus-talvella": {
+    "width": 1536,
+    "height": 2048,
+    "widths": [
+      360,
+      540,
+      760,
+      1080,
+      1536
+    ],
+    "fallback": 1080
+  },
+  "soramonttu-kasat": {
+    "width": 1072,
+    "height": 1440,
+    "widths": [
+      360,
+      540,
+      760,
+      1072
+    ],
+    "fallback": 1072
+  },
+  "kuormaus-pyorakuormaajasta": {
+    "width": 736,
+    "height": 1000,
+    "widths": [
+      360,
+      540,
+      736
+    ],
+    "fallback": 736
+  },
+  "kaivinkone-volvo-tela": {
+    "width": 1536,
+    "height": 2048,
+    "widths": [
+      360,
+      540,
+      760,
+      1080,
+      1536
+    ],
+    "fallback": 1080
+  },
+  "tiehoyla-soratie": {
+    "width": 1536,
+    "height": 2048,
+    "widths": [
+      360,
+      540,
+      760,
+      1080,
+      1536
+    ],
+    "fallback": 1080
+  },
+  "scania-harja-hiekoitin": {
+    "width": 1536,
+    "height": 2048,
+    "widths": [
+      360,
+      540,
+      760,
+      1080,
+      1536
+    ],
+    "fallback": 1080
+  },
+  "scania-aura-hiekoitin": {
+    "width": 1536,
+    "height": 2048,
+    "widths": [
+      360,
+      540,
+      760,
+      1080,
+      1536
+    ],
+    "fallback": 1080
+  },
+  "manijahti-lippikset": {
+    "width": 1536,
+    "height": 2048,
+    "widths": [
+      360,
+      540,
+      760,
+      1080,
+      1536
+    ],
+    "fallback": 1080
+  },
+  "scania-r730-lavetti-tiehoyla": {
+    "width": 1536,
+    "height": 2048,
+    "widths": [
+      360,
+      540,
+      760,
+      1080,
+      1536
+    ],
+    "fallback": 1080
+  },
+  "scania-r730-piha": {
+    "width": 736,
+    "height": 1000,
+    "widths": [
+      360,
+      540,
+      736
+    ],
+    "fallback": 736
+  },
+  "nosturiauto-puomi-ylhaalla": {
+    "width": 1096,
+    "height": 1600,
+    "widths": [
+      360,
+      540,
+      760,
+      1096
+    ],
+    "fallback": 1096
+  },
+  "tiehoyla-talvi": {
+    "width": 1072,
+    "height": 1440,
+    "widths": [
+      360,
+      540,
+      760,
+      1072
+    ],
+    "fallback": 1072
+  },
+  "scania-r580-talvi-ilta": {
+    "width": 1536,
+    "height": 2048,
+    "widths": [
+      360,
+      540,
+      760,
+      1080,
+      1536
+    ],
+    "fallback": 1080
+  }
+}

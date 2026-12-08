@@ -12,8 +12,32 @@
  * Define the customer's tokens in @theme (colours, fonts, spacing scale …) and build the design
  * in the project's own components.
  */
+/*
+ * MANIJAHTI – "Kultakonvoi" design tokens. Every colour traces back to the brand kit
+ * (docs/PROJECT_STATUS.md → Brand kit): the wordmark gold and the black it was designed on,
+ * both measured from the logo on the company's website; the silver of the letter edges; the
+ * red of the warning stripes on the fleet's black Scanias. Neutrals are tinted toward the gold.
+ */
 @theme {
-  /* Customer design tokens, e.g. --color-brand: …; --font-display: …; */
+  --font-display: 'Jost Variable', 'Century Gothic', 'Futura', system-ui, sans-serif;
+  --font-sans: 'Archivo Variable', 'Segoe UI', system-ui, sans-serif;
+
+  --color-white: #ffffff;
+  --color-coal: #0c0b08; /* logo background #050506 (measured) warmed toward the gold – base */
+  --color-coal-2: #17150f; /* derived: raised surfaces on coal */
+  --color-coal-3: #2a2720; /* derived: borders on coal */
+  --color-gold: #d6bb55; /* logo wordmark (measured) – accents, primary actions (10.4:1 on coal) */
+  --color-gold-hi: #e6d07a; /* derived: hover on gold */
+  --color-gold-deep: #6b5714; /* derived: gold text on bone (6.2:1) */
+  --color-silver: #c2b7a1; /* logo letter edge (measured) – muted text on coal (9.9:1) */
+  --color-ash: #8e8573; /* derived: decorative lines and small print on coal (5.4:1) */
+  --color-bone: #f5f1e6; /* derived: light sections, white tinted toward the gold */
+  --color-bone-2: #ebe5d4; /* derived: alternate light surface */
+  --color-line: #d6cdb8; /* derived: dividers on bone */
+  --color-steel: #5c574b; /* logo header grey #565656 (measured) warmed – muted text on bone (6.4:1) */
+  --color-signal: #e0262b; /* warning-stripe red on the fleet's grilles – decorative only */
+
+  --ease-convoy: cubic-bezier(0.65, 0, 0.2, 1);
 }
 
 @layer base {
@@ -23,12 +47,26 @@
     scroll-padding-top: var(--header-offset, 0px);
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    background: var(--color-coal);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background: var(--color-coal);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-coal);
   }
 
-  /* Visible keyboard focus everywhere; restyle per design but never remove. */
+  /* Visible keyboard focus everywhere: gold with a coal halo reads on coal and on bone. */
   :focus-visible {
-    outline: 3px solid currentColor;
+    outline: 3px solid var(--color-gold);
     outline-offset: 3px;
+    box-shadow: 0 0 0 6px var(--color-coal);
   }
 
   /* Programmatic focus targets (route changes, skip link, in-page sections). */
@@ -110,4 +148,214 @@
   width: 1px;
   height: 1px;
   overflow: hidden;
+}
+
+/* ===================================================================================== */
+/* MANIJAHTI DESIGN SYSTEM                                                                */
+/* Motif: the lean of the wordmark's M (outer legs 8.9°, tan ≈ 0.157) frames photos and   */
+/* bands; the A (legs 20.6°) gives the chevron marker. Measured from public/brand/logo.svg. */
+/* ===================================================================================== */
+
+@utility wrap {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (min-width: 40rem) {
+    padding-inline: 2rem;
+  }
+  @media (min-width: 80rem) {
+    padding-inline: 3rem;
+  }
+}
+
+/* Display type echoes the geometric, upper-case wordmark. Never hyphenate display text. */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 0.98;
+  letter-spacing: 0.005em;
+  hyphens: manual;
+  text-wrap: balance;
+}
+@utility display-sm {
+  font-family: var(--font-display);
+  font-weight: 650;
+  text-transform: uppercase;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  hyphens: manual;
+  text-wrap: balance;
+}
+@utility eyebrow {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.86rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  line-height: 1.3;
+}
+@utility nowrap {
+  white-space: nowrap;
+}
+
+/* Buttons: a gold plate with the M-lean on its right edge. */
+@utility btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.6rem 0.75rem 1.35rem;
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: 1.06rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.15;
+  text-align: center;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.55rem) 100%, 0 100%);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+@utility btn-gold {
+  background: var(--color-gold);
+  color: var(--color-coal);
+  &:hover {
+    background: var(--color-gold-hi);
+  }
+}
+@utility btn-coal {
+  background: var(--color-coal);
+  color: var(--color-gold);
+  &:hover {
+    background: var(--color-coal-2);
+    color: var(--color-gold-hi);
+  }
+}
+/* Outline buttons cannot use clip-path (it would cut the border), so they stay rectangular. */
+@utility btn-line {
+  clip-path: none;
+  padding-right: 1.35rem;
+  box-shadow: inset 0 0 0 2px currentColor;
+  &:hover {
+    background: color-mix(in oklab, currentColor 10%, transparent);
+  }
+}
+
+@utility link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* Photo frames leaning like the M's outer legs. --lean is set from the frame height. */
+@utility lean {
+  clip-path: polygon(var(--lean, 1.5rem) 0, 100% 0, calc(100% - var(--lean, 1.5rem)) 100%, 0 100%);
+}
+@utility lean-r {
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--lean, 1.5rem)) 100%, 0 100%);
+}
+
+/* The A-chevron marker for lists. */
+@utility chev-list {
+  & > li {
+    position: relative;
+    padding-left: 1.6rem;
+  }
+  & > li::before {
+    content: '';
+    position: absolute;
+    left: 0.1rem;
+    top: 0.42em;
+    width: 0.78rem;
+    height: 0.72rem;
+    background: var(--color-gold);
+    clip-path: polygon(50% 0, 100% 100%, 76% 100%, 50% 38%, 24% 100%, 0 100%);
+  }
+}
+
+/* Warning stripe from the fleet's grilles: thin red/gold slanted band, decorative. */
+@utility stripe {
+  height: 0.55rem;
+  background: repeating-linear-gradient(-71deg, var(--color-gold) 0 1.1rem, var(--color-signal) 1.1rem 2.2rem);
+}
+
+/* Gold rule with the M-lean at its end – section dividers. */
+@utility gold-rule {
+  height: 0.32rem;
+  background: var(--color-gold);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.4rem) 100%, 0 100%);
+}
+
+/* ---------- Signature moment: "Kultakonvoi" ----------
+ * On a fresh home-page load (html.intro) the five convoy frames roll in from the left one after
+ * another, cut at the M-lean, and the gold road line draws itself beneath them. The H1, the lead,
+ * the buttons and the navigation are never animated. ~1.4 s, once. Reduced motion: no intro class.
+ */
+@keyframes convoy-in {
+  from {
+    clip-path: polygon(0 0, 0 0, calc(0px - var(--lean)) 100%, calc(0px - var(--lean)) 100%);
+  }
+  to {
+    clip-path: polygon(var(--lean) 0, 100% 0, calc(100% - var(--lean)) 100%, 0 100%);
+  }
+}
+@keyframes convoy-photo {
+  from {
+    transform: translateX(-14%) scale(1.08);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes road-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+html.intro [data-convoy-frame] {
+  animation: convoy-in 0.78s var(--ease-convoy) both;
+  animation-delay: calc(var(--i) * 95ms + 80ms);
+}
+html.intro [data-convoy-frame] img {
+  animation: convoy-photo 1s var(--ease-convoy) both;
+  animation-delay: calc(var(--i) * 95ms + 80ms);
+}
+html.intro [data-road] {
+  animation: road-draw 1.05s var(--ease-convoy) 0.3s both;
+}
+
+/* ---------- Scroll reveals: photos wipe open along the M-lean (no vertical motion) ---------- */
+/* [data-reveal] becomes [data-reveal='in'] when scrolled into view (Layout → useReveals). */
+html.js [data-reveal]:not([data-reveal='in']) {
+  clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+}
+html.js [data-reveal] {
+  transition: clip-path 0.95s var(--ease-convoy);
+}
+html.js [data-reveal='in']:not(.lean) {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal]:not([data-reveal='in']) {
+    clip-path: none;
+  }
+  html.js .lean[data-reveal] {
+    clip-path: polygon(var(--lean, 1.5rem) 0, 100% 0, calc(100% - var(--lean, 1.5rem)) 100%, 0 100%);
+  }
+}
+
+/* Lightbox (Kalusto gallery). */
+dialog.lightbox::backdrop {
+  background: rgb(12 11 8 / 0.92);
 }
